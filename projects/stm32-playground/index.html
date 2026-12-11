@@ -1,0 +1,111 @@
+<!doctype html><html lang=en-US><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>STM32 Playground | Victor Anderssén</title><meta name=description content="FreeRTOS firmware for the STM32F407 Discovery, developed and tested entirely in the Renode emulator - no board required."><meta name=author content="Victor Anderssén"><meta name=robots content="index, follow"><script>document.documentElement.classList.add("js");try{const e=localStorage.getItem("theme");e&&(document.documentElement.dataset.theme=e)}catch{}</script><meta name=theme-color content="#f3f1ec" media="(prefers-color-scheme: light)" data-light=#f3f1ec data-dark=#15171a><meta name=theme-color content="#15171a" media="(prefers-color-scheme: dark)" data-light=#f3f1ec data-dark=#15171a><link rel=canonical href=https://victoranderssen.com/projects/stm32-playground/><meta property="og:title" content="STM32 Playground | Victor Anderssén"><meta property="og:description" content="FreeRTOS firmware for the STM32F407 Discovery, developed and tested entirely in the Renode emulator - no board required."><meta property="og:url" content="https://victoranderssen.com/projects/stm32-playground/"><meta property="og:site_name" content="Victor Anderssén"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:image" content="https://victoranderssen.com/og-image.png"><meta property="article:published_time" content="2026-10-14T00:00:00Z"><meta property="article:modified_time" content="2026-12-12T00:00:47+02:00"><meta property="article:author" content="Victor Anderssén"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="STM32 Playground | Victor Anderssén"><meta name=twitter:description content="FreeRTOS firmware for the STM32F407 Discovery, developed and tested entirely in the Renode emulator - no board required."><meta name=twitter:image content="https://victoranderssen.com/og-image.png"><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=icon href=/favicon-32x32.png sizes=32x32><link rel=icon href=/favicon-16x16.png sizes=16x16><link rel=icon href=/favicon-96x96.png sizes=96x96><link rel=apple-touch-icon href=/apple-touch-icon-180x180.png sizes=180x180><link rel=preload href=/fonts/newsreader-normal-300-600-latin.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/fonts/ibmplexmono-normal-400-latin.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/css/site.min.fc707da2d36789238491a0b44563992daa8736693c1047f920fcf00ab39fc233.css integrity="sha256-/HB9otNniSOEkaC0RWOZLaqHNmk8EEf5IPzwCrOfwjM=" crossorigin=anonymous><script type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/Avicted/stm32-playground","creator":{"@id":"https://victoranderssen.com/#person","@type":"Person","image":"https://victoranderssen.com/og-image.png","jobTitle":"Systems engineer","name":"Victor Anderssén","sameAs":["https://github.com/Avicted","https://www.linkedin.com/in/victoranderssen/"],"url":"https://victoranderssen.com/"},"dateCreated":"2026-10-14","description":"FreeRTOS firmware for the STM32F407 Discovery, developed and tested entirely in the Renode emulator - no board required.","image":"https://victoranderssen.com/og-image.png","keywords":"C, FreeRTOS, STM32F407 (Cortex-M4F), Renode, CMake, Unity, Robot Framework, Docker","mainEntityOfPage":"https://victoranderssen.com/projects/stm32-playground/","name":"STM32 Playground","programmingLanguage":"C","url":"https://victoranderssen.com/projects/stm32-playground/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://victoranderssen.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://victoranderssen.com/projects/","name":"Projects","position":2},{"@type":"ListItem","name":"STM32 Playground","position":3}]}]}</script></head><body id=top><span data-nosnippet><a class=skip-link href=#main>Skip to main content</a></span><header class="site-header wrap"><div data-nosnippet><a class=brand href=/><span class=brand-name>Victor Anderssén</span>
+<span class=brand-bar aria-hidden=true></span>
+<span class=brand-role>Systems engineer</span></a></div><div class=header-end data-nosnippet><nav class=site-nav aria-label=Main><a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/ class=active aria-current=page>Projects</a>
+<a href=/blog/>Writing</a></nav><button class=theme-toggle type=button hidden>Dark</button></div><div data-nosnippet><button class=menu-toggle type=button aria-haspopup=dialog aria-controls=site-menu>Menu</button></div></header><dialog class=menu id=site-menu aria-label=Menu data-nosnippet><div class=wrap><div class=menu-head><a class=brand href=/><span class=brand-name>Victor Anderssén</span></a>
+<button class=menu-close type=button autofocus>Close</button></div><nav class=menu-nav aria-label=Main><a href=/><span class=num>01</span>Home</a>
+<a href=/about/><span class=num>02</span>About</a>
+<a href=/projects/ class=active aria-current=page><span class=num>03</span>Projects</a>
+<a href=/blog/><span class=num>04</span>Writing</a></nav><div class=menu-foot><span class=menu-links><a href=https://github.com/Avicted>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/>LinkedIn ↗</a>
+</span><button class=theme-toggle type=button hidden>Dark</button></div></div></dialog><main class=wrap id=main><article class=article><header class=article-head><p class=article-meta><span>14 Oct 2026</span><span>Embedded Firmware</span></p><h1>STM32 Playground</h1><p class=lead>FreeRTOS firmware for the STM32F407 Discovery, developed and tested entirely in the Renode emulator - no board required.</p><p class=article-meta><span>C · FreeRTOS · STM32F407 (Cortex-M4F) · Renode · CMake · Unity · Robot Framework · Docker</span></p><div class=highlights><p class=label>Highlights</p><ul class=dash-list><li>Bare-register GPIO and UART drivers on CMSIS headers only, no vendor HAL</li><li>Two test tiers: host unit tests with ASan/UBSan, and Robot Framework tests against the emulated board</li><li>Emulator tests assert real behaviour, like the green LED blinking at 1 Hz within ±5%</li><li>Toolchain, emulator, and linters in one digest-pinned Docker image; the same ELF flashes to real hardware</li></ul></div></header><div class=prose><h2 id=overview>Overview <a class=hanchor href=#overview aria-label="Link to this section">#</a></h2><p>STM32 Playground is FreeRTOS firmware in C for the STM32F407 Discovery board, set up so that it can be written, run, debugged and tested without the board. The firmware boots in <a href=https://renode.io/>Renode</a>, an open-source emulator that models the MCU and its peripherals well enough to run the same ELF you would flash with openocd.</p><p>The goal was a small, honest embedded project where the feedback loop looks like ordinary software development: <code>make test</code> on any machine with Docker, and CI that actually exercises the firmware rather than only compiling it. The arm-none-eabi toolchain, Renode, and the lint tools all live in one image pinned by digest, so the host only needs <code>docker</code> and <code>make</code>.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-text data-lang=text><span class=line><span class=cl>$ make run
+</span></span><span class=line><span class=cl>stm32-playground: FreeRTOS V11.3.1, core clock 16000000 Hz
+</span></span><span class=line><span class=cl>type &#39;help&#39; for commands
+</span></span><span class=line><span class=cl>&gt; led blue on
+</span></span><span class=line><span class=cl>blue led on
+</span></span></code></pre></div><h2 id=firmware>Firmware <a class=hanchor href=#firmware aria-label="Link to this section">#</a></h2><p>The target is the STM32F407VG, a Cortex-M4F built with the hard-float ABI and running from the 16 MHz internal oscillator. On top of the startup code and linker script, the firmware is split into layers:</p><pre class=mermaid>flowchart TD
+  Apps[&#34;&lt;b&gt;apps/&lt;/b&gt;&lt;br/&gt;blinky: green LED at 1 Hz&lt;br/&gt;shell: help, led, button, uptime, tasks&#34;]
+  Lib[&#34;&lt;b&gt;lib/&lt;/b&gt; (hardware-free)&lt;br/&gt;ring buffer, CLI parser&#34;]
+  BSP[&#34;&lt;b&gt;firmware/bsp&lt;/b&gt;&lt;br/&gt;LEDs PD12-15, button PA0, console&#34;]
+  Drivers[&#34;&lt;b&gt;firmware/drivers&lt;/b&gt;&lt;br/&gt;register-level GPIO + USART2&lt;br/&gt;IRQ-driven RX, mutex-guarded TX&#34;]
+  RTOS[&#34;&lt;b&gt;FreeRTOS&lt;/b&gt; V11.3.1&lt;br/&gt;ARM_CM4F port, heap_4&#34;]
+  HW[&#34;STM32F407 Discovery&lt;br/&gt;or Renode&#34;]
+
+  Apps --&gt; Lib
+  Apps --&gt; BSP
+  Apps --&gt; RTOS
+  BSP --&gt; Drivers
+  Drivers --&gt; HW
+  RTOS --&gt; HW</pre><ul><li><strong>No HAL.</strong> The GPIO and UART drivers write registers directly using only the CMSIS device headers. USART2 receives through an interrupt into a ring buffer, and transmission is guarded by a FreeRTOS mutex so tasks can print without interleaving.</li><li><strong>Apps as tasks.</strong> Each application is a FreeRTOS task registered in a single table in <code>main.c</code>. The shell is one of them, and it can list the running tasks.</li><li><strong>Fail loudly.</strong> The assert, malloc-failed, stack-overflow and HardFault hooks all print a panic message over the UART and halt, instead of silently resetting.</li><li><strong>Pinned dependencies.</strong> FreeRTOS, CMSIS, the STM32F4 device headers and Unity are git submodules pinned to release tags.</li></ul><h2 id=testing-in-two-tiers>Testing in two tiers <a class=hanchor href=#testing-in-two-tiers aria-label="Link to this section">#</a></h2><p><strong>Host tests.</strong> Everything in <code>lib/</code> is hardware-free, so the ring buffer and CLI parser are compiled natively and tested with Unity under AddressSanitizer and UndefinedBehaviorSanitizer. These run in milliseconds and catch the off-by-one bugs before they get anywhere near an interrupt handler.</p><p><strong>Emulator tests.</strong> Robot Framework drives Renode against the real firmware ELF. The tests boot to the shell prompt, type commands over the emulated UART, press the emulated user button, and check the GPIO state of the LEDs:</p><pre tabindex=0><code class=language-robotframework data-lang=robotframework>Should Blink Green LED At 1 Hz
+    Create LED Tester         sysbus.gpioPortD.UserLED
+    Start Emulation
+    Assert LED Is Blinking    testDuration=4    onDuration=0.5    offDuration=0.5    tolerance=0.05
+
+Should Control LEDs From Shell
+    Create LED Tester         sysbus.gpioPortD.RedLED
+    Boot To Prompt
+    Write Line To Uart        led red on
+    Wait For Line On Uart     red led on
+    Assert LED State          true
+</code></pre><p>Getting there took one fix to the emulated board itself. Renode&rsquo;s stock F407 Discovery model assumes a 72 MHz SysTick and only wires up one of the four user LEDs. A small <code>.repl</code> overlay sets SysTick to 16 MHz to match the internal oscillator and connects the missing LEDs. Without it, the emulated FreeRTOS tick runs at the wrong rate and every timing assertion is off.</p><h2 id=tooling>Tooling <a class=hanchor href=#tooling aria-label="Link to this section">#</a></h2><ul><li><code>make debug</code> boots the firmware halted with Renode&rsquo;s GDB server and attaches <code>gdb-multiarch</code>.</li><li>A VS Code dev container uses the same image, with clangd reading <code>compile_commands.json</code>.</li><li>pre-commit runs clang-format, cppcheck, gitleaks, hadolint and shellcheck.</li><li>CMake presets cover both the <code>f407</code> cross build and the <code>host</code> test build.</li></ul></div><ul class=article-links><li><a href=https://github.com/Avicted/stm32-playground>Source ↗</a></li></ul></article></main><footer class=site-footer><div class=wrap data-nosnippet><div class=footer-top><div class=footer-id><span class=footer-name>Victor Anderssén</span>
+<span class=footer-role>Systems engineer</span></div><div class=footer-cols><div class=footer-col><span class=footer-label>Pages</span>
+<a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/>Projects</a>
+<a href=/blog/>Writing</a></div><div class=footer-col><span class=footer-label>Elsewhere</span>
+<a href=https://github.com/Avicted rel=me>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/ rel=me>LinkedIn ↗</a>
+<a href=/rss.xml>RSS</a></div></div></div><div class=footer-bottom><span>© 2026 Victor Anderssén</span>
+<a href=#top class=to-top>Back to top ↑</a></div></div></footer><script src=/js/site.min.8bb259f2df01e39ad230e2f09434feba184c405da7b5f9492f8a0b8ba7fe0e43.js integrity="sha256-i7JZ8t8B45rSMOLwlDT+uhhMQF2ntflJL4oLi6f+DkM=" crossorigin=anonymous defer></script><script type=module>
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    
+    
+    
+    
+    
+    const themeVariables = {"dark":{"background":"#1c1f23","darkMode":true,"edgeLabelBackground":"#1c1f23","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#9a978f","primaryBorderColor":"#e8e5de","primaryColor":"#15171a","primaryTextColor":"#e8e5de","secondaryBorderColor":"#e38a5f","secondaryColor":"#26292d","tertiaryColor":"#1c1f23","textColor":"#e8e5de"},"light":{"background":"#fbfaf7","darkMode":false,"edgeLabelBackground":"#fbfaf7","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#5b5f66","primaryBorderColor":"#17191c","primaryColor":"#f3f1ec","primaryTextColor":"#17191c","secondaryBorderColor":"#a8431c","secondaryColor":"#e3dfd6","tertiaryColor":"#fbfaf7","textColor":"#17191c"}};
+    const panels = [...document.querySelectorAll("pre.mermaid")];
+    
+    for (const panel of panels) panel.dataset.src = panel.textContent;
+    const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+
+    const render = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        themeVariables: themeVariables[dark() ? "dark" : "light"],
+        
+        
+        
+        
+        flowchart: { wrappingWidth: 400 },
+        
+        
+        
+        
+        
+        
+        
+        sequence: { wrap: true, width: 200 },
+      });
+      await mermaid.run();
+      
+      
+      
+      
+      
+      
+      for (const svg of document.querySelectorAll("pre.mermaid > svg")) {
+        const panel = svg.parentElement;
+        if (svg.style.maxWidth) {
+          panel.style.maxWidth = `calc(${svg.style.maxWidth} + 2rem + 2px)`;
+          continue;
+        }
+        
+        
+        
+        panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+      }
+    };
+
+    await render();
+    addEventListener("themechange", () => {
+      for (const panel of panels) {
+        panel.textContent = panel.dataset.src;
+        panel.removeAttribute("data-processed");
+        panel.style.maxWidth = "";
+      }
+      render();
+    });
+  </script></body></html>

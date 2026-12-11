@@ -1,0 +1,194 @@
+<!doctype html><html lang=en-US><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dialtone | Victor Anderssén</title><meta name=description content="A Linux-first realtime chat TUI in Go with application-layer encrypted channel messaging and optional WebRTC voice."><meta name=author content="Victor Anderssén"><meta name=robots content="index, follow"><script>document.documentElement.classList.add("js");try{const e=localStorage.getItem("theme");e&&(document.documentElement.dataset.theme=e)}catch{}</script><meta name=theme-color content="#f3f1ec" media="(prefers-color-scheme: light)" data-light=#f3f1ec data-dark=#15171a><meta name=theme-color content="#15171a" media="(prefers-color-scheme: dark)" data-light=#f3f1ec data-dark=#15171a><link rel=canonical href=https://victoranderssen.com/projects/dialtone/><meta property="og:title" content="Dialtone | Victor Anderssén"><meta property="og:description" content="A Linux-first realtime chat TUI in Go with application-layer encrypted channel messaging and optional WebRTC voice."><meta property="og:url" content="https://victoranderssen.com/projects/dialtone/"><meta property="og:site_name" content="Victor Anderssén"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:image" content="https://victoranderssen.com/og-image.png"><meta property="article:published_time" content="2026-02-12T00:00:00Z"><meta property="article:modified_time" content="2026-12-12T00:00:47+02:00"><meta property="article:author" content="Victor Anderssén"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Dialtone | Victor Anderssén"><meta name=twitter:description content="A Linux-first realtime chat TUI in Go with application-layer encrypted channel messaging and optional WebRTC voice."><meta name=twitter:image content="https://victoranderssen.com/og-image.png"><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=icon href=/favicon-32x32.png sizes=32x32><link rel=icon href=/favicon-16x16.png sizes=16x16><link rel=icon href=/favicon-96x96.png sizes=96x96><link rel=apple-touch-icon href=/apple-touch-icon-180x180.png sizes=180x180><link rel=preload href=/fonts/newsreader-normal-300-600-latin.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/fonts/ibmplexmono-normal-400-latin.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/css/site.min.fc707da2d36789238491a0b44563992daa8736693c1047f920fcf00ab39fc233.css integrity="sha256-/HB9otNniSOEkaC0RWOZLaqHNmk8EEf5IPzwCrOfwjM=" crossorigin=anonymous><script type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/Avicted/dialtone","creator":{"@id":"https://victoranderssen.com/#person","@type":"Person","image":"https://victoranderssen.com/og-image.png","jobTitle":"Systems engineer","name":"Victor Anderssén","sameAs":["https://github.com/Avicted","https://www.linkedin.com/in/victoranderssen/"],"url":"https://victoranderssen.com/"},"dateCreated":"2026-02-12","description":"A Linux-first realtime chat TUI in Go with application-layer encrypted channel messaging and optional WebRTC voice.","image":"https://victoranderssen.com/og-image.png","keywords":"Go, PostgreSQL, WebSocket, WebRTC (Pion), Bubble Tea, Docker, Coturn","mainEntityOfPage":"https://victoranderssen.com/projects/dialtone/","name":"Dialtone","programmingLanguage":"Go","url":"https://victoranderssen.com/projects/dialtone/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://victoranderssen.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://victoranderssen.com/projects/","name":"Projects","position":2},{"@type":"ListItem","name":"Dialtone","position":3}]}]}</script></head><body id=top><span data-nosnippet><a class=skip-link href=#main>Skip to main content</a></span><header class="site-header wrap"><div data-nosnippet><a class=brand href=/><span class=brand-name>Victor Anderssén</span>
+<span class=brand-bar aria-hidden=true></span>
+<span class=brand-role>Systems engineer</span></a></div><div class=header-end data-nosnippet><nav class=site-nav aria-label=Main><a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/ class=active aria-current=page>Projects</a>
+<a href=/blog/>Writing</a></nav><button class=theme-toggle type=button hidden>Dark</button></div><div data-nosnippet><button class=menu-toggle type=button aria-haspopup=dialog aria-controls=site-menu>Menu</button></div></header><dialog class=menu id=site-menu aria-label=Menu data-nosnippet><div class=wrap><div class=menu-head><a class=brand href=/><span class=brand-name>Victor Anderssén</span></a>
+<button class=menu-close type=button autofocus>Close</button></div><nav class=menu-nav aria-label=Main><a href=/><span class=num>01</span>Home</a>
+<a href=/about/><span class=num>02</span>About</a>
+<a href=/projects/ class=active aria-current=page><span class=num>03</span>Projects</a>
+<a href=/blog/><span class=num>04</span>Writing</a></nav><div class=menu-foot><span class=menu-links><a href=https://github.com/Avicted>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/>LinkedIn ↗</a>
+</span><button class=theme-toggle type=button hidden>Dark</button></div></div></dialog><main class=wrap id=main><article class=article><header class=article-head><p class=article-meta><span>12 Feb 2026</span><span>Backend + Realtime Systems</span></p><h1>Dialtone</h1><p class=lead>A Linux-first realtime chat TUI in Go with application-layer encrypted channel messaging and optional WebRTC voice.</p><p class=article-meta><span>Go · PostgreSQL · WebSocket · WebRTC (Pion) · Bubble Tea · Docker · Coturn</span></p><div class=highlights><p class=label>Highlights</p><ul class=dash-list><li>Realtime chat with encrypted message bodies, sender display names, and channel names</li><li>Voice stack split into a dedicated daemon with IPC and WebRTC signaling</li><li>Invite-based onboarding, admin controls, and Linux-focused deployment</li></ul></div></header><div class=prose><h2 id=overview>Overview <a class=hanchor href=#overview aria-label="Link to this section">#</a></h2><p>Dialtone is a realtime chat project written in Go, built around a WebSocket server, a terminal client, and a separate voice daemon. The main goal is straightforward: keep everyday chat fast while reducing server visibility into message content. In practice, channel message bodies, sender display names, and channel names are encrypted client-side before upload, while the server stores and routes ciphertext plus the metadata required for delivery and authorization.</p><p>The project is structured as distinct binaries for server, client, and voice (<code>dialtone-voiced</code>), with a PostgreSQL backend for persistence and an API surface for auth, channels, encrypted message history, device public keys, and key envelopes. The client experience is terminal-first, using a Bubble Tea TUI, and local secret material is stored in an encrypted keystore.</p><figure class=zoomfig style=max-width:1322px><a href=/projects/dialtone/dialtone-client-01_hu_a3cfb38982e63444.webp target=_blank rel="noopener noreferrer"><img src=/projects/dialtone/dialtone-client-01_hu_a3cfb38982e63444.webp srcset="/projects/dialtone/dialtone-client-01_hu_290ab73523b6087b.webp 480w, /projects/dialtone/dialtone-client-01_hu_5aaa0e611f1aaa8f.webp 800w, /projects/dialtone/dialtone-client-01_hu_2813b93bf52b650e.webp 1200w, /projects/dialtone/dialtone-client-01_hu_a3cfb38982e63444.webp 1322w" sizes="(max-width: 960px) 100vw, 1000px" width=1322 height=798 alt="Dialtone client one screenshot" loading=lazy decoding=async></a><figcaption>Client one screenshot.</figcaption></figure><figure class=zoomfig style=max-width:1317px><a href=/projects/dialtone/dialtone-client-02_hu_86093741303a4fff.webp target=_blank rel="noopener noreferrer"><img src=/projects/dialtone/dialtone-client-02_hu_86093741303a4fff.webp srcset="/projects/dialtone/dialtone-client-02_hu_84417116da2f74f4.webp 480w, /projects/dialtone/dialtone-client-02_hu_6538da262f34e790.webp 800w, /projects/dialtone/dialtone-client-02_hu_b14e69d58d26a0b5.webp 1200w, /projects/dialtone/dialtone-client-02_hu_86093741303a4fff.webp 1317w" sizes="(max-width: 960px) 100vw, 1000px" width=1317 height=802 alt="Dialtone client two screenshot" loading=lazy decoding=async></a><figcaption>Client two screenshot.</figcaption></figure><h2 id=system-view>System View <a class=hanchor href=#system-view aria-label="Link to this section">#</a></h2><p>The server API is organized around authentication, channels, ciphertext message exchange, device public key lookup, key-envelope storage/retrieval, and WebSocket events for chat and voice signaling. HTTP handles account, key, and history workflows, while WebSocket handles realtime fan-out and peer signaling.</p><pre class=mermaid>---
+config:
+  er:
+    # Nine entities lay out ~2300px wide. Fitting that into the figure column
+    # scales the 14px labels to ~6px on desktop and ~4px on a phone. Render at
+    # natural size and let the .mermaid panel scroll horizontally instead.
+    useMaxWidth: false
+---
+erDiagram
+  users ||--o{ devices : &#34;owns&#34;
+  users ||--o| user_profiles : &#34;has&#34;
+  users ||--o{ channels : &#34;created_by&#34;
+  users ||--o{ channel_messages : &#34;sends&#34;
+  users ||--o{ broadcast_messages : &#34;sends&#34;
+  users ||--o{ server_invites : &#34;consumed_by&#34;
+  channels ||--o{ channel_messages : &#34;holds&#34;
+  channels ||--o{ channel_key_envelopes : &#34;keyed by&#34;
+  devices ||--o{ channel_key_envelopes : &#34;unwraps&#34;
+  devices ||--o{ directory_key_envelopes : &#34;unwraps&#34;
+
+  users {
+    text id PK
+    text username_hash
+    text password_hash
+    bool is_admin
+    bool is_trusted
+    timestamptz created_at
+  }
+  user_profiles {
+    text user_id PK
+    text name_enc
+    timestamptz updated_at
+  }
+  devices {
+    text id PK
+    text user_id FK
+    text public_key
+    timestamptz created_at
+    timestamptz last_seen_at
+  }
+  channels {
+    text id PK
+    text name_enc
+    text created_by FK
+    timestamptz created_at
+  }
+  channel_messages {
+    text id PK
+    text channel_id FK
+    text sender_id FK
+    text sender_name_enc
+    text body
+    timestamptz sent_at
+  }
+  broadcast_messages {
+    text id PK
+    text sender_id FK
+    text sender_public_key
+    text sender_name_enc
+    text body
+    jsonb key_envelopes
+    timestamptz sent_at
+  }
+  channel_key_envelopes {
+    text channel_id PK
+    text device_id PK
+    text sender_device_id
+    text sender_public_key
+    text envelope
+    timestamptz created_at
+  }
+  directory_key_envelopes {
+    text device_id PK
+    text sender_device_id
+    text sender_public_key
+    text envelope
+    timestamptz created_at
+  }
+  server_invites {
+    text id PK
+    timestamptz created_at
+    timestamptz expires_at
+    timestamptz consumed_at
+    text consumed_by FK
+  }
+  schema_migrations {
+    text id PK
+    timestamptz applied_at
+  }</pre><h2 id=security-model>Security Model <a class=hanchor href=#security-model aria-label="Link to this section">#</a></h2><p>Dialtone uses application-layer encryption for channel chat data. A random symmetric channel key is generated client-side and used to encrypt message bodies, sender display names, and channel names before upload (AES-256-GCM). The server stores and relays these fields as opaque ciphertext strings.</p><p>For multi-device access, channel keys are shared as per-device key envelopes. Each envelope is produced client-side by deriving a shared secret from X25519 ECDH + HKDF-SHA256 with the recipient device public key, then encrypting the channel key with AES-256-GCM. The server stores and returns envelopes but does not decrypt them.</p><p>Trusted-user directory profile display names are encrypted client-side with a separate symmetric directory key, which is also shared through per-device envelopes.</p><p>Usernames are intentionally sent in plaintext during registration/login so authentication can work, and are stored server-side as peppered HMAC-SHA256 hashes (not plaintext). Local secret material (device private key, channel keys, directory key) is encrypted at rest in the client keystore using scrypt-derived keys and AES-256-GCM.</p><p>The practical boundary is: content fields are client-encrypted, while operational metadata remains visible to the server (for example user IDs, channel IDs, timestamps, device public keys, and envelope routing fields). The current model assumes clients trust server-delivered device public keys (no out-of-band fingerprint verification layer yet).</p><h2 id=data-flow-overview>Data flow overview <a class=hanchor href=#data-flow-overview aria-label="Link to this section">#</a></h2><pre class=mermaid>flowchart TD
+  A[User writes message] --&gt; B[Client encrypts with channel key]
+  B --&gt; C[Ciphertext sent to server]
+  C --&gt; D[Server stores and relays ciphertext]
+  D --&gt; E[Recipient client receives ciphertext]
+  E --&gt; F[Client decrypts with channel key]
+  F --&gt; G{Another message?}
+  G --&gt;|Yes| A
+  G --&gt;|No| H[Wait for next message]</pre><h2 id=key-lifecycle-and-sharing>Key lifecycle and sharing <a class=hanchor href=#key-lifecycle-and-sharing aria-label="Link to this section">#</a></h2><pre class=mermaid>sequenceDiagram
+    participant DeviceA as Device A
+    participant Server
+    participant DeviceB as Device B
+
+  DeviceA-&gt;&gt;Server: Upload device public key
+  DeviceB-&gt;&gt;Server: Upload device public key
+
+    Note over DeviceA: Create channel key
+  DeviceA-&gt;&gt;Server: Create channel (encrypted name)
+
+    Note over DeviceA: Build per-device envelopes (X25519 + HKDF + AES-GCM)
+  DeviceA-&gt;&gt;Server: Upload key envelopes
+
+  DeviceB-&gt;&gt;Server: Request its key envelope
+    Server-&gt;&gt;DeviceB: Encrypted envelope
+    Note over DeviceB: Decrypt envelope with device private key</pre><h2 id=voice-architecture>Voice Architecture <a class=hanchor href=#voice-architecture aria-label="Link to this section">#</a></h2><p>Voice is implemented as a dedicated daemon process instead of being embedded directly inside the TUI. The client and daemon communicate over local IPC, and the daemon handles microphone capture, push-to-talk behavior, VAD-based speaking state, and WebRTC peer connections. Signaling is carried through the existing Dialtone WebSocket channel using explicit voice and WebRTC message types, while media transport uses WebRTC with STUN/TURN configuration.</p><p>Global push-to-talk is configurable at launch (<code>--voice-ptt</code> plus <code>--voice-ptt-backend auto|portal|hotkey</code>). On Linux Wayland, the portal backend uses XDG Desktop Portal GlobalShortcuts: Dialtone requests a shortcut binding, then maps portal <code>Activated</code>/<code>Deactivated</code> events to speaking state on key down/up. In auto mode on Wayland, portal is attempted first; if unavailable, the daemon falls back to VAD by default (or can allow hotkey fallback via <code>DIALTONE_PTT_WAYLAND_HOTKEY_FALLBACK=1</code>).</p><p>Operationally, this separation keeps the terminal UI responsive and makes the media path easier to evolve independently from the text chat layer.</p><h2 id=deployment-and-operation>Deployment and Operation <a class=hanchor href=#deployment-and-operation aria-label="Link to this section">#</a></h2><p>Dialtone follows an admin-and-user model where the server operator manages infrastructure, environment secrets, invite generation, and TURN service for voice. Users run the client, register with an invite token, and then log in to chat. For voice sessions, TURN is a required part of real-world connectivity and is supported through project configuration and compose-based coturn setup.</p><p>At this stage, Linux is the supported platform for production use, with release artifacts and runtime assumptions focused on Linux hosts.</p><h2 id=validation>Validation <a class=hanchor href=#validation aria-label="Link to this section">#</a></h2><p>The project has been tested successfully in two practical setups on Linux (Arch): first on a local LAN, and then against a public server deployment. These runs validated registration/login, encrypted channel messaging, and voice signaling/connection behavior under real network conditions. The project includes unit and integration tests for core components.</p><p>This validation reflects implementation testing rather than a formal external cryptographic audit.</p></div><ul class=article-links><li><a href=https://github.com/Avicted/dialtone>Source ↗</a></li></ul></article></main><footer class=site-footer><div class=wrap data-nosnippet><div class=footer-top><div class=footer-id><span class=footer-name>Victor Anderssén</span>
+<span class=footer-role>Systems engineer</span></div><div class=footer-cols><div class=footer-col><span class=footer-label>Pages</span>
+<a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/>Projects</a>
+<a href=/blog/>Writing</a></div><div class=footer-col><span class=footer-label>Elsewhere</span>
+<a href=https://github.com/Avicted rel=me>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/ rel=me>LinkedIn ↗</a>
+<a href=/rss.xml>RSS</a></div></div></div><div class=footer-bottom><span>© 2026 Victor Anderssén</span>
+<a href=#top class=to-top>Back to top ↑</a></div></div></footer><script src=/js/site.min.8bb259f2df01e39ad230e2f09434feba184c405da7b5f9492f8a0b8ba7fe0e43.js integrity="sha256-i7JZ8t8B45rSMOLwlDT+uhhMQF2ntflJL4oLi6f+DkM=" crossorigin=anonymous defer></script><script type=module>
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    
+    
+    
+    
+    
+    const themeVariables = {"dark":{"background":"#1c1f23","darkMode":true,"edgeLabelBackground":"#1c1f23","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#9a978f","primaryBorderColor":"#e8e5de","primaryColor":"#15171a","primaryTextColor":"#e8e5de","secondaryBorderColor":"#e38a5f","secondaryColor":"#26292d","tertiaryColor":"#1c1f23","textColor":"#e8e5de"},"light":{"background":"#fbfaf7","darkMode":false,"edgeLabelBackground":"#fbfaf7","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#5b5f66","primaryBorderColor":"#17191c","primaryColor":"#f3f1ec","primaryTextColor":"#17191c","secondaryBorderColor":"#a8431c","secondaryColor":"#e3dfd6","tertiaryColor":"#fbfaf7","textColor":"#17191c"}};
+    const panels = [...document.querySelectorAll("pre.mermaid")];
+    
+    for (const panel of panels) panel.dataset.src = panel.textContent;
+    const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+
+    const render = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        themeVariables: themeVariables[dark() ? "dark" : "light"],
+        
+        
+        
+        
+        flowchart: { wrappingWidth: 400 },
+        
+        
+        
+        
+        
+        
+        
+        sequence: { wrap: true, width: 200 },
+      });
+      await mermaid.run();
+      
+      
+      
+      
+      
+      
+      for (const svg of document.querySelectorAll("pre.mermaid > svg")) {
+        const panel = svg.parentElement;
+        if (svg.style.maxWidth) {
+          panel.style.maxWidth = `calc(${svg.style.maxWidth} + 2rem + 2px)`;
+          continue;
+        }
+        
+        
+        
+        panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+      }
+    };
+
+    await render();
+    addEventListener("themechange", () => {
+      for (const panel of panels) {
+        panel.textContent = panel.dataset.src;
+        panel.removeAttribute("data-processed");
+        panel.style.maxWidth = "";
+      }
+      render();
+    });
+  </script></body></html>

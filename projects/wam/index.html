@@ -1,0 +1,86 @@
+<!doctype html><html lang=en-US><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>wam | Victor Anderssén</title><meta name=description content="A cross-platform World of Warcraft Forever addon manager: a stdlib-only Go CLI and a Rust/egui desktop app for Windows and Linux."><meta name=author content="Victor Anderssén"><meta name=robots content="index, follow"><script>document.documentElement.classList.add("js");try{const e=localStorage.getItem("theme");e&&(document.documentElement.dataset.theme=e)}catch{}</script><meta name=theme-color content="#f3f1ec" media="(prefers-color-scheme: light)" data-light=#f3f1ec data-dark=#15171a><meta name=theme-color content="#15171a" media="(prefers-color-scheme: dark)" data-light=#f3f1ec data-dark=#15171a><link rel=canonical href=https://victoranderssen.com/projects/wam/><meta property="og:title" content="wam | Victor Anderssén"><meta property="og:description" content="A cross-platform World of Warcraft Forever addon manager: a stdlib-only Go CLI and a Rust/egui desktop app for Windows and Linux."><meta property="og:url" content="https://victoranderssen.com/projects/wam/"><meta property="og:site_name" content="Victor Anderssén"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:image" content="https://victoranderssen.com/og-image.png"><meta property="article:published_time" content="2026-11-15T00:00:00Z"><meta property="article:modified_time" content="2026-12-12T00:00:47+02:00"><meta property="article:author" content="Victor Anderssén"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="wam | Victor Anderssén"><meta name=twitter:description content="A cross-platform World of Warcraft Forever addon manager: a stdlib-only Go CLI and a Rust/egui desktop app for Windows and Linux."><meta name=twitter:image content="https://victoranderssen.com/og-image.png"><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=icon href=/favicon-32x32.png sizes=32x32><link rel=icon href=/favicon-16x16.png sizes=16x16><link rel=icon href=/favicon-96x96.png sizes=96x96><link rel=apple-touch-icon href=/apple-touch-icon-180x180.png sizes=180x180><link rel=preload href=/fonts/newsreader-normal-300-600-latin.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/fonts/ibmplexmono-normal-400-latin.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/css/site.min.fc707da2d36789238491a0b44563992daa8736693c1047f920fcf00ab39fc233.css integrity="sha256-/HB9otNniSOEkaC0RWOZLaqHNmk8EEf5IPzwCrOfwjM=" crossorigin=anonymous><script type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/Avicted/wow-addon-manager","creator":{"@id":"https://victoranderssen.com/#person","@type":"Person","image":"https://victoranderssen.com/og-image.png","jobTitle":"Systems engineer","name":"Victor Anderssén","sameAs":["https://github.com/Avicted","https://www.linkedin.com/in/victoranderssen/"],"url":"https://victoranderssen.com/"},"dateCreated":"2026-11-15","description":"A cross-platform World of Warcraft Forever addon manager: a stdlib-only Go CLI and a Rust/egui desktop app for Windows and Linux.","image":"https://victoranderssen.com/og-image.png","keywords":"Go, Rust, egui, Docker, Make, CurseForge, GitHub API","mainEntityOfPage":"https://victoranderssen.com/projects/wam/","name":"wam","programmingLanguage":"Go","url":"https://victoranderssen.com/projects/wam/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://victoranderssen.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://victoranderssen.com/projects/","name":"Projects","position":2},{"@type":"ListItem","name":"wam","position":3}]}]}</script></head><body id=top><span data-nosnippet><a class=skip-link href=#main>Skip to main content</a></span><header class="site-header wrap"><div data-nosnippet><a class=brand href=/><span class=brand-name>Victor Anderssén</span>
+<span class=brand-bar aria-hidden=true></span>
+<span class=brand-role>Systems engineer</span></a></div><div class=header-end data-nosnippet><nav class=site-nav aria-label=Main><a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/ class=active aria-current=page>Projects</a>
+<a href=/blog/>Writing</a></nav><button class=theme-toggle type=button hidden>Dark</button></div><div data-nosnippet><button class=menu-toggle type=button aria-haspopup=dialog aria-controls=site-menu>Menu</button></div></header><dialog class=menu id=site-menu aria-label=Menu data-nosnippet><div class=wrap><div class=menu-head><a class=brand href=/><span class=brand-name>Victor Anderssén</span></a>
+<button class=menu-close type=button autofocus>Close</button></div><nav class=menu-nav aria-label=Main><a href=/><span class=num>01</span>Home</a>
+<a href=/about/><span class=num>02</span>About</a>
+<a href=/projects/ class=active aria-current=page><span class=num>03</span>Projects</a>
+<a href=/blog/><span class=num>04</span>Writing</a></nav><div class=menu-foot><span class=menu-links><a href=https://github.com/Avicted>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/>LinkedIn ↗</a>
+</span><button class=theme-toggle type=button hidden>Dark</button></div></div></dialog><main class=wrap id=main><article class=article><header class=article-head><p class=article-meta><span>15 Nov 2026</span><span>Developer Tooling, Desktop App</span></p><h1>wam</h1><p class=lead>A cross-platform World of Warcraft Forever addon manager: a stdlib-only Go CLI and a Rust/egui desktop app for Windows and Linux.</p><p class=article-meta><span>Go · Rust · egui · Docker · Make · CurseForge · GitHub API</span></p><div class=highlights><p class=label>Highlights</p><ul class=dash-list><li>Picks only builds made for the Forever client (1.60.x) from CurseForge and GitHub</li><li>Go core with only the standard library; Rust/egui app embeds it and drives it over a JSON event stream</li><li>Atomic installs: staging beside AddOns, zip backups, rollback on any failure, graceful cancel</li><li>Adopts addons installed by hand, and runs on Windows and Linux (Wine)</li></ul></div></header><div class=prose><h2 id=overview>Overview <a class=hanchor href=#overview aria-label="Link to this section">#</a></h2><p><code>wam</code> checks your World of Warcraft Forever addons for newer versions, updates them, and installs new ones from CurseForge and GitHub. It comes as a desktop app and as a command-line tool, for Windows and Linux. The desktop app contains the command-line tool, so the two always do the same thing to the same state.</p><figure class=zoomfig style=max-width:960px><a href=/projects/wam/addons_hu_8cacf332281ea9eb.webp target=_blank rel="noopener noreferrer"><img src=/projects/wam/addons_hu_8cacf332281ea9eb.webp srcset="/projects/wam/addons_hu_39e2ce110a8adf36.webp 480w, /projects/wam/addons_hu_7f4393aa0098d2f5.webp 800w, /projects/wam/addons_hu_8cacf332281ea9eb.webp 960w" sizes="(max-width: 960px) 100vw, 1000px" width=960 height=640 alt="The Addons tab of the wam desktop app listing installed addons with installed and latest versions" loading=lazy decoding=async></a><figcaption>The Addons tab: what is installed, what has an update, and one button to update it all.</figcaption></figure><h2 id=how-it-works>How it works <a class=hanchor href=#how-it-works aria-label="Link to this section">#</a></h2><p>The Go core is the only place with addon logic. The Rust app embeds the <code>wam</code> binary for its own platform, unpacks it, and runs it as a subprocess with <code>-json</code>, rendering the JSON events it prints. A subprocess instead of FFI keeps cgo out of the build and lets both run side by side.</p><pre class=mermaid>flowchart LR
+  GUI[&#34;&lt;b&gt;wam-gui&lt;/b&gt;&lt;br/&gt;Rust + egui&#34;] --&gt;|&#34;spawn -json&lt;br/&gt;cancel on stdin&#34;| CLI[&#34;&lt;b&gt;wam&lt;/b&gt;&lt;br/&gt;Go CLI&#34;]
+  CLI --&gt;|&#34;JSON events&lt;br/&gt;on stdout&#34;| GUI
+  CLI --&gt; Src[&#34;CurseForge · cfwidget&lt;br/&gt;GitHub · Wago&#34;]
+  CLI --&gt; FS[&#34;AddOns/&lt;br/&gt;state.json&lt;br/&gt;AddOns-backups/&#34;]</pre><p>Installs are built around renames so an interrupted update never leaves <code>AddOns</code> half-written: unzip into a staging directory beside <code>AddOns</code>, zip the old folders as a backup, swap, and roll back on any failure.</p><div class=figrow><figure class=zoomfig style=max-width:960px><a href=/projects/wam/find-results_hu_56bc1d9b2d8b0195.webp target=_blank rel="noopener noreferrer"><img src=/projects/wam/find-results_hu_56bc1d9b2d8b0195.webp srcset="/projects/wam/find-results_hu_2dad1ce3e5fecb2d.webp 480w, /projects/wam/find-results_hu_956e823c6d451687.webp 800w, /projects/wam/find-results_hu_56bc1d9b2d8b0195.webp 960w" sizes="(max-width: 960px) 100vw, 1000px" width=960 height=640 alt="Find addons tab with search results and install buttons" loading=lazy decoding=async></a><figcaption>Find addons.</figcaption></figure><figure class=zoomfig style=max-width:960px><a href=/projects/wam/addons-busy_hu_eff60ec37b998138.webp target=_blank rel="noopener noreferrer"><img src=/projects/wam/addons-busy_hu_eff60ec37b998138.webp srcset="/projects/wam/addons-busy_hu_be61b567e83b5fda.webp 480w, /projects/wam/addons-busy_hu_b5c5a12b4ceff02f.webp 800w, /projects/wam/addons-busy_hu_eff60ec37b998138.webp 960w" sizes="(max-width: 960px) 100vw, 1000px" width=960 height=640 alt="Addons tab mid-update with a progress bar and Cancel button" loading=lazy decoding=async></a><figcaption>Updating, with cancel.</figcaption></figure></div><figure class=zoomfig style=max-width:960px><a href=/projects/wam/addons-broken-open_hu_5c94658ada4222de.webp target=_blank rel="noopener noreferrer"><img src=/projects/wam/addons-broken-open_hu_5c94658ada4222de.webp srcset="/projects/wam/addons-broken-open_hu_ae9f70dab8a04bbb.webp 480w, /projects/wam/addons-broken-open_hu_859f29eea7e4b601.webp 800w, /projects/wam/addons-broken-open_hu_5c94658ada4222de.webp 960w" sizes="(max-width: 960px) 100vw, 1000px" width=960 height=640 alt="Addons tab with the Broken section expanded, showing Fix and Track actions" loading=lazy decoding=async></a><figcaption>Folders wam can't handle are surfaced with a Fix or Track action.</figcaption></figure><p>For the full write-up of the design, see the <a href=/blog/wow-addon-manager/>blog post</a>.</p></div><ul class=article-links><li><a href=https://github.com/Avicted/wow-addon-manager>Source ↗</a></li><li><a href=https://github.com/Avicted/wow-addon-manager/releases/latest>Download ↗</a></li><li><a href=/blog/wow-addon-manager/>Blog post ↗</a></li></ul></article></main><footer class=site-footer><div class=wrap data-nosnippet><div class=footer-top><div class=footer-id><span class=footer-name>Victor Anderssén</span>
+<span class=footer-role>Systems engineer</span></div><div class=footer-cols><div class=footer-col><span class=footer-label>Pages</span>
+<a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/>Projects</a>
+<a href=/blog/>Writing</a></div><div class=footer-col><span class=footer-label>Elsewhere</span>
+<a href=https://github.com/Avicted rel=me>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/ rel=me>LinkedIn ↗</a>
+<a href=/rss.xml>RSS</a></div></div></div><div class=footer-bottom><span>© 2026 Victor Anderssén</span>
+<a href=#top class=to-top>Back to top ↑</a></div></div></footer><script src=/js/site.min.8bb259f2df01e39ad230e2f09434feba184c405da7b5f9492f8a0b8ba7fe0e43.js integrity="sha256-i7JZ8t8B45rSMOLwlDT+uhhMQF2ntflJL4oLi6f+DkM=" crossorigin=anonymous defer></script><script type=module>
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    
+    
+    
+    
+    
+    const themeVariables = {"dark":{"background":"#1c1f23","darkMode":true,"edgeLabelBackground":"#1c1f23","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#9a978f","primaryBorderColor":"#e8e5de","primaryColor":"#15171a","primaryTextColor":"#e8e5de","secondaryBorderColor":"#e38a5f","secondaryColor":"#26292d","tertiaryColor":"#1c1f23","textColor":"#e8e5de"},"light":{"background":"#fbfaf7","darkMode":false,"edgeLabelBackground":"#fbfaf7","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#5b5f66","primaryBorderColor":"#17191c","primaryColor":"#f3f1ec","primaryTextColor":"#17191c","secondaryBorderColor":"#a8431c","secondaryColor":"#e3dfd6","tertiaryColor":"#fbfaf7","textColor":"#17191c"}};
+    const panels = [...document.querySelectorAll("pre.mermaid")];
+    
+    for (const panel of panels) panel.dataset.src = panel.textContent;
+    const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+
+    const render = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        themeVariables: themeVariables[dark() ? "dark" : "light"],
+        
+        
+        
+        
+        flowchart: { wrappingWidth: 400 },
+        
+        
+        
+        
+        
+        
+        
+        sequence: { wrap: true, width: 200 },
+      });
+      await mermaid.run();
+      
+      
+      
+      
+      
+      
+      for (const svg of document.querySelectorAll("pre.mermaid > svg")) {
+        const panel = svg.parentElement;
+        if (svg.style.maxWidth) {
+          panel.style.maxWidth = `calc(${svg.style.maxWidth} + 2rem + 2px)`;
+          continue;
+        }
+        
+        
+        
+        panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+      }
+    };
+
+    await render();
+    addEventListener("themechange", () => {
+      for (const panel of panels) {
+        panel.textContent = panel.dataset.src;
+        panel.removeAttribute("data-processed");
+        panel.style.maxWidth = "";
+      }
+      render();
+    });
+  </script></body></html>

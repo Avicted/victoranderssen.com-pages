@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="earth-fill-2" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#79b892"/>
+      <stop offset="100%" stop-color="#3d7456"/>
+    </radialGradient>
+  </defs>
+
+  <!-- celestial sphere, for context -->
+  <circle cx="320" cy="300" r="190" fill="none" stroke="#a3a097" stroke-width="1.5"/>
+  <path d="M 130 300 A 190 55 0 0 1 510 300" fill="none" stroke="#a3a097" stroke-width="1.25" stroke-dasharray="4 5" opacity="0.6"/>
+  <path d="M 510 300 A 190 55 0 0 1 130 300" fill="none" stroke="#a3a097" stroke-width="1.25" opacity="0.6"/>
+
+  <!-- great-circle arc between the two galaxies: the angular separation itself -->
+  <path d="M 215 165 A 300 300 0 0 1 430 150" fill="none" stroke="#17191c" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.85"/>
+
+  <!-- radius vectors from Earth -->
+  <line x1="320" y1="300" x2="215" y2="165" stroke="#6a4c9c" stroke-width="2.25"/>
+  <line x1="320" y1="300" x2="430" y2="150" stroke="#2a6a94" stroke-width="2.25"/>
+
+  <!-- theta_12 angle marker at Earth -->
+  <path d="M 292.3 264.5 A 45 45 0 0 1 346.6 263.7" fill="none" stroke="#a8431c" stroke-width="1.75"/>
+  <text x="311" y="248" fill="#a8431c" font-size="16" font-weight="600">θ&#8321;&#8322;</text>
+
+  <!-- Earth -->
+  <circle cx="320" cy="300" r="9" fill="url(#earth-fill-2)" stroke="#17191c" stroke-width="1"/>
+  <text x="332" y="322" fill="#5b5f66" font-size="14">Earth</text>
+
+  <!-- galaxy 1 -->
+  <circle cx="215" cy="165" r="5" fill="#553b85"/>
+  <text x="115" y="150" fill="#553b85" font-size="14" font-weight="600">galaxy 1 (α&#8321;, δ&#8321;)</text>
+  <text x="245" y="220" fill="#6a4c9c" font-size="13">r&#8321;</text>
+
+  <!-- galaxy 2 -->
+  <circle cx="430" cy="150" r="5" fill="#1f5a80"/>
+  <text x="440" y="135" fill="#1f5a80" font-size="14" font-weight="600">galaxy 2 (α&#8322;, δ&#8322;)</text>
+  <text x="390" y="210" fill="#2a6a94" font-size="13">r&#8322;</text>
+
+  <!-- tie the picture to the formula used in the text -->
+  <text x="320" y="500" fill="#3d4046" font-size="15" text-anchor="middle">θ&#8321;&#8322; = arccos(r&#8321; &#183; r&#8322;)</text>
+  <text x="320" y="524" fill="#5b5f66" font-size="12.5" text-anchor="middle">computed once for every pair, N&#178; times per histogram family</text>
+</svg>

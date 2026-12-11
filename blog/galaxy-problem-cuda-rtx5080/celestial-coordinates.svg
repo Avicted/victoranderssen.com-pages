@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <radialGradient id="earth-fill" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#79b892"/>
+      <stop offset="100%" stop-color="#3d7456"/>
+    </radialGradient>
+  </defs>
+
+  <!-- celestial sphere -->
+  <circle cx="320" cy="300" r="190" fill="none" stroke="#a3a097" stroke-width="1.5"/>
+
+  <!-- declination wedge: Earth -> equator point -> arc up to galaxy -> back to Earth -->
+  <path d="M 320 300 L 465 335 A 150 150 0 0 0 400 205 Z"
+        fill="#2a6a94" fill-opacity="0.16" stroke="none"/>
+
+  <!-- equator: back half (dashed, behind the sphere) -->
+  <path d="M 130 300 A 190 55 0 0 1 510 300" fill="none" stroke="#6a4c9c" stroke-width="1.75" stroke-dasharray="5 5" opacity="0.65"/>
+  <!-- equator: front half (solid) -->
+  <path d="M 510 300 A 190 55 0 0 1 130 300" fill="none" stroke="#6a4c9c" stroke-width="1.75"/>
+
+  <!-- prime meridian (0h right ascension reference), edge-on -> straight line -->
+  <line x1="320" y1="110" x2="320" y2="490" stroke="#5b5f66" stroke-width="1.25" stroke-dasharray="2 4"/>
+
+  <!-- declination arc: equator point -> galaxy, along the galaxy's hour circle -->
+  <path d="M 465 335 A 150 150 0 0 0 400 205" fill="none" stroke="#2a6a94" stroke-width="2.25"/>
+
+  <!-- right-ascension arc along the equator: reference meridian foot -> galaxy's meridian foot -->
+  <path d="M 320 355 A 190 55 0 0 1 465 335" fill="none" stroke="#a8431c" stroke-width="2.25"/>
+
+  <!-- radius vector: Earth -> galaxy -->
+  <line x1="320" y1="300" x2="400" y2="205" stroke="#3d4046" stroke-width="1.5"/>
+  <!-- radius vector foot: Earth -> equator point -->
+  <line x1="320" y1="300" x2="465" y2="335" stroke="#3d4046" stroke-width="1.25" stroke-dasharray="2 4" opacity="0.7"/>
+
+  <!-- small angle marker: alpha, at Earth, between prime-meridian direction and RA foot direction -->
+  <path d="M 320 340 A 40 40 0 0 1 358.9 309.4" fill="none" stroke="#a8431c" stroke-width="1.5"/>
+  <!-- small angle marker: delta, at Earth, between equator-foot direction and galaxy direction -->
+  <path d="M 358.9 309.4 A 40 40 0 0 1 345.7 269.4" fill="none" stroke="#2a6a94" stroke-width="1.5"/>
+
+  <!-- Earth -->
+  <circle cx="320" cy="300" r="9" fill="url(#earth-fill)" stroke="#17191c" stroke-width="1"/>
+
+  <!-- galaxy marker -->
+  <circle cx="400" cy="205" r="4.5" fill="#17191c"/>
+  <path d="M400 205 l3 -9 l3 9 l-3 -3 z" fill="#17191c" opacity="0.85"/>
+
+  <!-- labels -->
+  <text x="292" y="322" fill="#5b5f66" font-size="14">Earth</text>
+  <text x="410" y="195" fill="#17191c" font-size="14" font-weight="600">galaxy (α, δ)</text>
+
+  <text x="128" y="275" fill="#6a4c9c" font-size="13">celestial equator (δ = 0)</text>
+  <text x="322" y="128" fill="#5b5f66" font-size="13">0h right ascension (reference)</text>
+
+  <text x="368" y="380" fill="#a8431c" font-size="15" font-weight="600">α</text>
+  <text x="336" y="330" fill="#a8431c" font-size="12">right ascension</text>
+
+  <text x="428" y="285" fill="#2a6a94" font-size="15" font-weight="600">δ</text>
+  <text x="440" y="265" fill="#2a6a94" font-size="12">declination</text>
+</svg>

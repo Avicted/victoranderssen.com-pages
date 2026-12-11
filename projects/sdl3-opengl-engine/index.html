@@ -1,0 +1,94 @@
+<!doctype html><html lang=en-US><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SDL3 + OpenGL Engine | Victor Anderssén</title><meta name=description content="Hot-reloadable C++23 engine with SDL3, modern OpenGL 4.6, and a modular gameplay library."><meta name=author content="Victor Anderssén"><meta name=robots content="index, follow"><script>document.documentElement.classList.add("js");try{const e=localStorage.getItem("theme");e&&(document.documentElement.dataset.theme=e)}catch{}</script><meta name=theme-color content="#f3f1ec" media="(prefers-color-scheme: light)" data-light=#f3f1ec data-dark=#15171a><meta name=theme-color content="#15171a" media="(prefers-color-scheme: dark)" data-light=#f3f1ec data-dark=#15171a><link rel=canonical href=https://victoranderssen.com/projects/sdl3-opengl-engine/><meta property="og:title" content="SDL3 + OpenGL Engine | Victor Anderssén"><meta property="og:description" content="Hot-reloadable C++23 engine with SDL3, modern OpenGL 4.6, and a modular gameplay library."><meta property="og:url" content="https://victoranderssen.com/projects/sdl3-opengl-engine/"><meta property="og:site_name" content="Victor Anderssén"><meta property="og:locale" content="en_US"><meta property="og:type" content="article"><meta property="og:image" content="https://victoranderssen.com/og-image.png"><meta property="article:published_time" content="2026-01-02T00:00:00Z"><meta property="article:modified_time" content="2026-12-12T00:00:47+02:00"><meta property="article:author" content="Victor Anderssén"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="SDL3 + OpenGL Engine | Victor Anderssén"><meta name=twitter:description content="Hot-reloadable C++23 engine with SDL3, modern OpenGL 4.6, and a modular gameplay library."><meta name=twitter:image content="https://victoranderssen.com/og-image.png"><link rel=icon href=/favicon.svg type=image/svg+xml><link rel=icon href=/favicon-32x32.png sizes=32x32><link rel=icon href=/favicon-16x16.png sizes=16x16><link rel=icon href=/favicon-96x96.png sizes=96x96><link rel=apple-touch-icon href=/apple-touch-icon-180x180.png sizes=180x180><link rel=preload href=/fonts/newsreader-normal-300-600-latin.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/fonts/ibmplexmono-normal-400-latin.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/css/site.min.fc707da2d36789238491a0b44563992daa8736693c1047f920fcf00ab39fc233.css integrity="sha256-/HB9otNniSOEkaC0RWOZLaqHNmk8EEf5IPzwCrOfwjM=" crossorigin=anonymous><script type=application/ld+json>{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","creator":{"@id":"https://victoranderssen.com/#person","@type":"Person","image":"https://victoranderssen.com/og-image.png","jobTitle":"Systems engineer","name":"Victor Anderssén","sameAs":["https://github.com/Avicted","https://www.linkedin.com/in/victoranderssen/"],"url":"https://victoranderssen.com/"},"dateCreated":"2026-01-02","description":"Hot-reloadable C++23 engine with SDL3, modern OpenGL 4.6, and a modular gameplay library.","image":"https://victoranderssen.com/og-image.png","keywords":"C++23, SDL3, OpenGL 4.6, Meson, Ninja, GLAD, GLM","mainEntityOfPage":"https://victoranderssen.com/projects/sdl3-opengl-engine/","name":"SDL3 + OpenGL Engine","url":"https://victoranderssen.com/projects/sdl3-opengl-engine/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://victoranderssen.com/","name":"Home","position":1},{"@type":"ListItem","item":"https://victoranderssen.com/projects/","name":"Projects","position":2},{"@type":"ListItem","name":"SDL3 + OpenGL Engine","position":3}]}]}</script></head><body id=top><span data-nosnippet><a class=skip-link href=#main>Skip to main content</a></span><header class="site-header wrap"><div data-nosnippet><a class=brand href=/><span class=brand-name>Victor Anderssén</span>
+<span class=brand-bar aria-hidden=true></span>
+<span class=brand-role>Systems engineer</span></a></div><div class=header-end data-nosnippet><nav class=site-nav aria-label=Main><a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/ class=active aria-current=page>Projects</a>
+<a href=/blog/>Writing</a></nav><button class=theme-toggle type=button hidden>Dark</button></div><div data-nosnippet><button class=menu-toggle type=button aria-haspopup=dialog aria-controls=site-menu>Menu</button></div></header><dialog class=menu id=site-menu aria-label=Menu data-nosnippet><div class=wrap><div class=menu-head><a class=brand href=/><span class=brand-name>Victor Anderssén</span></a>
+<button class=menu-close type=button autofocus>Close</button></div><nav class=menu-nav aria-label=Main><a href=/><span class=num>01</span>Home</a>
+<a href=/about/><span class=num>02</span>About</a>
+<a href=/projects/ class=active aria-current=page><span class=num>03</span>Projects</a>
+<a href=/blog/><span class=num>04</span>Writing</a></nav><div class=menu-foot><span class=menu-links><a href=https://github.com/Avicted>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/>LinkedIn ↗</a>
+</span><button class=theme-toggle type=button hidden>Dark</button></div></div></dialog><main class=wrap id=main><article class=article><header class=article-head><p class=article-meta><span>2 Jan 2026</span><span>Engine + Runtime</span></p><h1>SDL3 + OpenGL Engine</h1><p class=lead>Hot-reloadable C++23 engine with SDL3, modern OpenGL 4.6, and a modular gameplay library.</p><p class=article-meta><span>C++23 · SDL3 · OpenGL 4.6 · Meson · Ninja · GLAD · GLM</span></p><div class=highlights><p class=label>Highlights</p><ul class=dash-list><li>Hot-reloadable gameplay module with state save/restore</li><li>Modern OpenGL 4.6 renderer (sprite batching, lighting/particles, post-processing)</li><li>Asset packing and cross-platform bundling (Linux/Windows) with Doxygen docs</li></ul></div></header><div class=prose><h2 id=overview>Overview <a class=hanchor href=#overview aria-label="Link to this section">#</a></h2><p>A custom 2D engine built around SDL3 and modern OpenGL 4.6 with a hot-reloadable gameplay module. The runtime host loads a shared gameplay library, preserves state across reloads, and supports asset packs plus cross-platform bundles.</p><figure class=zoomfig style=max-width:1282px><a href=/projects/sdl3-opengl-engine/engine_proto_1_hu_bf1bad30e70a942a.webp target=_blank rel="noopener noreferrer"><img src=/projects/sdl3-opengl-engine/engine_proto_1_hu_bf1bad30e70a942a.webp srcset="/projects/sdl3-opengl-engine/engine_proto_1_hu_214ca7480a109435.webp 480w, /projects/sdl3-opengl-engine/engine_proto_1_hu_d0e68a3c4d4a7452.webp 800w, /projects/sdl3-opengl-engine/engine_proto_1_hu_a80480042639e93.webp 1200w, /projects/sdl3-opengl-engine/engine_proto_1_hu_bf1bad30e70a942a.webp 1282w" sizes="(max-width: 960px) 100vw, 1000px" width=1282 height=744 alt="Engine prototype 1" loading=lazy decoding=async></a><figcaption>Screenshot 1.</figcaption></figure><figure class=zoomfig style=max-width:1280px><a href=/projects/sdl3-opengl-engine/engine_proto_2_hu_e59912899d8edde2.webp target=_blank rel="noopener noreferrer"><img src=/projects/sdl3-opengl-engine/engine_proto_2_hu_e59912899d8edde2.webp srcset="/projects/sdl3-opengl-engine/engine_proto_2_hu_d5e52449e1c0b391.webp 480w, /projects/sdl3-opengl-engine/engine_proto_2_hu_ccb1a293fedd24ce.webp 800w, /projects/sdl3-opengl-engine/engine_proto_2_hu_b1d3c91cbf9f7676.webp 1200w, /projects/sdl3-opengl-engine/engine_proto_2_hu_e59912899d8edde2.webp 1280w" sizes="(max-width: 960px) 100vw, 1000px" width=1280 height=750 alt="Engine prototype 2" loading=lazy decoding=async></a><figcaption>Screenshot 2.</figcaption></figure><h2 id=capabilities>Capabilities <a class=hanchor href=#capabilities aria-label="Link to this section">#</a></h2><ul><li>SDL3 window/input/audio with GLAD-initialized OpenGL 4.6 context.</li><li>Sprite batching, tilemap streaming, 2D camera, dynamic lighting, particles, color grading LUTs, and CRT post-processing.</li><li>GUI stack for HUD/inventory/stats; gameplay controllers for movement, combat, AI, progression, and persistence.</li><li>Hot-reloadable gameplay module: state is serialized, module is reloaded, then state is restored.</li><li>Asset packer consolidates runtime assets into a single archive; toggles between packed and loose assets at runtime.</li><li>Packaging targets for Linux and Windows (cross-built via MinGW-w64); bundles include runtime + engine + gameplay + assets.</li><li>Doxygen API docs for engine and gameplay modules.</li></ul><h2 id=architecture-brief>Architecture (brief) <a class=hanchor href=#architecture-brief aria-label="Link to this section">#</a></h2><ul><li><strong>Engine (libengine):</strong> rendering (sprite batch + shaders), input, audio, assets, platform/logging, lighting/particles, virtual resolution, rendering callbacks (draw/lighting/overlay).</li><li><strong>Game module (libcorvus_core):</strong> scenes (menu, gameplay, UI), asset policy, save/load, state serialization, exposed C exports for init/run/shutdown.</li><li><strong>Runtime host:</strong> entry/main, hot-reload loop, asset root rebasing, env overrides for library/asset pack selection.</li><li><strong>Assets/Tools:</strong> asset packer, release/bundle helpers, cross files for MinGW.</li></ul><pre class=mermaid>flowchart TD
+  Host[&#34;&lt;b&gt;Runtime Host&lt;/b&gt;&lt;br/&gt;entry / main&lt;br/&gt;hot reload loop&lt;br/&gt;asset root rebasing&lt;br/&gt;env overrides&#34;]
+  Game[&#34;&lt;b&gt;Game Module&lt;/b&gt; (libcorvus_core)&lt;br/&gt;scenes (menu / gameplay / UI)&lt;br/&gt;controllers (movement / combat / AI)&lt;br/&gt;progression, persistence&lt;br/&gt;exports: init / run / shutdown&#34;]
+  Engine[&#34;&lt;b&gt;Engine&lt;/b&gt; (libengine)&lt;br/&gt;SDL3 window / input / audio&lt;br/&gt;OpenGL 4.6 renderer: sprite batch,&lt;br/&gt;shaders, post-processing&lt;br/&gt;camera / scenes / virtual resolution&lt;br/&gt;lighting, particles, LUT color grading&lt;br/&gt;asset manager (pack vs filesystem)&#34;]
+  OS[&#34;OS / GPU&#34;]
+  Assets[&#34;Assets (pack / fs)&#34;]
+  Audio[&#34;Audio / Input&#34;]
+
+  Host --&gt;|&#34;load + init, hot reload&lt;br/&gt;(state save / restore)&#34;| Game
+  Game --&gt;|&#34;EngineInitConfig&lt;br/&gt;render / update callbacks&#34;| Engine
+  Engine --&gt; OS
+  Engine --&gt; Assets
+  Engine --&gt; Audio</pre><h2 id=tooling-and-builds-high-level>Tooling and builds (high level) <a class=hanchor href=#tooling-and-builds-high-level aria-label="Link to this section">#</a></h2><ul><li>Meson/Ninja project; single target builds engine, runtime host, and hot-reloadable gameplay module.</li><li>Asset packer target bundles <code>assets/</code> into a pack for all release bundles.</li><li>Cross-builds to Windows from Linux via MinGW-w64 with dedicated cross files; bundles include runtime, engine, gameplay, assets, and needed DLLs.</li><li>Doxygen config ships with the repo for generating API docs.</li></ul><h2 id=notes>Notes <a class=hanchor href=#notes aria-label="Link to this section">#</a></h2><ul><li>Requires GPU with OpenGL 4.6 drivers.</li><li>SDL3/SDL3_ttf/SDL3_mixer dev libraries for native Linux builds; Windows bundles embed SDL via the bootstrap step.</li></ul></div><ul class=article-links><li><a href="https://www.youtube.com/watch?v=yb34XyPFAWI">Demo 1 ↗</a></li><li><a href="https://www.youtube.com/watch?v=nurPrHSsb_o">Demo 2 ↗</a></li></ul></article></main><footer class=site-footer><div class=wrap data-nosnippet><div class=footer-top><div class=footer-id><span class=footer-name>Victor Anderssén</span>
+<span class=footer-role>Systems engineer</span></div><div class=footer-cols><div class=footer-col><span class=footer-label>Pages</span>
+<a href=/>Home</a>
+<a href=/about/>About</a>
+<a href=/projects/>Projects</a>
+<a href=/blog/>Writing</a></div><div class=footer-col><span class=footer-label>Elsewhere</span>
+<a href=https://github.com/Avicted rel=me>GitHub ↗</a>
+<a href=https://www.linkedin.com/in/victoranderssen/ rel=me>LinkedIn ↗</a>
+<a href=/rss.xml>RSS</a></div></div></div><div class=footer-bottom><span>© 2026 Victor Anderssén</span>
+<a href=#top class=to-top>Back to top ↑</a></div></div></footer><script src=/js/site.min.8bb259f2df01e39ad230e2f09434feba184c405da7b5f9492f8a0b8ba7fe0e43.js integrity="sha256-i7JZ8t8B45rSMOLwlDT+uhhMQF2ntflJL4oLi6f+DkM=" crossorigin=anonymous defer></script><script type=module>
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    
+    
+    
+    
+    
+    const themeVariables = {"dark":{"background":"#1c1f23","darkMode":true,"edgeLabelBackground":"#1c1f23","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#9a978f","primaryBorderColor":"#e8e5de","primaryColor":"#15171a","primaryTextColor":"#e8e5de","secondaryBorderColor":"#e38a5f","secondaryColor":"#26292d","tertiaryColor":"#1c1f23","textColor":"#e8e5de"},"light":{"background":"#fbfaf7","darkMode":false,"edgeLabelBackground":"#fbfaf7","fontFamily":"\"IBM Plex Mono\", ui-monospace, Menlo, Consolas, monospace","fontSize":"14px","lineColor":"#5b5f66","primaryBorderColor":"#17191c","primaryColor":"#f3f1ec","primaryTextColor":"#17191c","secondaryBorderColor":"#a8431c","secondaryColor":"#e3dfd6","tertiaryColor":"#fbfaf7","textColor":"#17191c"}};
+    const panels = [...document.querySelectorAll("pre.mermaid")];
+    
+    for (const panel of panels) panel.dataset.src = panel.textContent;
+    const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+
+    const render = async () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        themeVariables: themeVariables[dark() ? "dark" : "light"],
+        
+        
+        
+        
+        flowchart: { wrappingWidth: 400 },
+        
+        
+        
+        
+        
+        
+        
+        sequence: { wrap: true, width: 200 },
+      });
+      await mermaid.run();
+      
+      
+      
+      
+      
+      
+      for (const svg of document.querySelectorAll("pre.mermaid > svg")) {
+        const panel = svg.parentElement;
+        if (svg.style.maxWidth) {
+          panel.style.maxWidth = `calc(${svg.style.maxWidth} + 2rem + 2px)`;
+          continue;
+        }
+        
+        
+        
+        panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+      }
+    };
+
+    await render();
+    addEventListener("themechange", () => {
+      for (const panel of panels) {
+        panel.textContent = panel.dataset.src;
+        panel.removeAttribute("data-processed");
+        panel.style.maxWidth = "";
+      }
+      render();
+    });
+  </script></body></html>
